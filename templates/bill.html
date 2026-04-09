@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing Page</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: white;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 800px;
+    background: whitesmoke;
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid black;
+}
+
+h2 {
+    text-align: center;
+}
+
+/* Header */
+.header {
+    margin-bottom: 15px;
+}
+
+.header span:first-child {
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background: #ddd;
+}
+
+/* Summary */
+.summary {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;  /* space between lines */
+    width: 100%;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: right; /* pushes value to the right */
+    white-space: nowrap;            /* prevent wrapping */
+}
+
+.summary-row .label {
+    font-weight: bold;
+}
+
+.summary-row .value {
+    margin-right: 5px;
+    text-align: right;
+    min-width: 120px;  /* ensures all numbers align */
+}
+/* Divider */
+hr {
+    margin: 25px 0;
+}
+
+/* Denomination */
+.denomination {
+    width: 250px;
+    margin-left: auto;
+    text-align: right;
+}
+
+.bill-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.bill-table th, .bill-table td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.bill-table th {
+    background: #e6e6e6;
+}
+
+.btn {
+    margin-top: 20px;
+    display: inline-block;
+    padding: 10px 15px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    border: .5px solid black;
+    text-align: center;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn:hover {
+    background: #0056b3;
+}
+
+/* Hide buttons when printing */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Billing Page</h2>
+
+<!-- Customer -->
+<div class="header">
+    <span>Customer Email</span>
+    <span>{{ email }}</span>
+</div>
+
+<!-- Table -->
+<h4>Bill Section</h4>
+
+<table class="bill-table">
+    <tr>
+        <th>Product ID</th>
+        <th>Unit Price</th>
+        <th>Quantity</th>
+        <th>Purchase Price</th>
+        <th>Tax % for item</th>
+        <th>Tax payable for item</th>
+        <th>Total price of the item</th>
+    </tr>
+
+    {% for item in details %}
+    <tr>
+        <td>{{ item.product }}</td>
+        <td>{{ item.unit_price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.purchase_price }}</td>
+        <td>{{ item.tax_percent }}</td>
+        <td>{{ item.tax }}</td>
+        <td>{{ item.total }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- Summary -->
+<div class="summary">
+  <div class="summary-row"><span class="label">Total price without tax:</span><span class="value">{{ total_without_tax }}</span></div>
+  <div class="summary-row"><span class="label">Total tax payable:</span><span class="value">{{ total_tax }}</span></div>
+  <div class="summary-row"><span class="label">Net price of purchased item:</span><span class="value">{{ total }}</span></div>
+  <div class="summary-row"><span class="label">Rounded down value of purchased items net price:</span><span class="value">{{ rounded_value }}</span></div>
+  <div class="summary-row"><span class="label">Balance payable to the customer:</span><span class="value">{{ balance }}</span></div>
+</div>
+
+<hr>
+
+<!-- Denomination -->
+<div class="denomination">
+    <h4>Balance Denomination:</h4>
+    {% for key, value in denominations.items %}
+        <p>{{ key }} : {{ value }}</p>
+    {% endfor %}
+</div>
+
+<div style="display: flex; justify-content:center;gap: 2px; margin-top: 20px;">
+    <a href="/" class="btn no-print">Create New Bill</a> 
+    <button onclick="printBill()" class="btn no-print">Print Bill</button>
+</div>
+
+</div>
+</body>
+
+<script>
+function printBill() {
+    window.print();
+}
+</script>
+
+</html>

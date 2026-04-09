@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# Django database
+db.sqlite3
+
+# Django media and static files
+media/
+staticfiles/
+
+# Django migrations cache
+billing_app/migrations/__pycache__/
+
+# Billing app cache
+billing_app/__pycache__/
+billing_app/services/__pycache__/
+
+# Project cache
+billing_system/__pycache__/
+
+# Environment / secret files
+.env
+*.env
+
+# IDE / editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Optional: Excel or report files
+*.xlsx
+*.xls
+*.csv

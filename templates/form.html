@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Billing Page</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef2f7;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    /* 🔥 KEY FIX: GRID ALIGNMENT */
+    .row {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #aaa;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    /* Bill items */
+    .items {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .item-row {
+        display: flex;
+        gap: 15px;
+    }
+
+    .item-row input {
+        flex: 1;
+    }
+
+    .add-btn {
+        margin-left: 180px; /* aligns with inputs */
+        padding: 8px 12px;
+        background: #6c757d;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+
+    hr {
+        margin: 25px 0;
+    }
+
+    /* Denominations */
+    .denominations {
+        display: grid;
+        grid-template-columns: repeat(2, 150px);
+        gap: 10px 40px;
+    }
+
+    .deno-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .deno-row input {
+        width: 80px;
+    }
+
+    /* Buttons */
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+
+    .cancel {
+        background: #ccc;
+    }
+
+    .submit {
+        background: #28a745;
+        color: white;
+    }
+
+    .error {
+        color: red;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Billing Page</h2>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <!-- Customer Email -->
+    <div class="row">
+        <label>Customer Email</label>
+        <input type="email" name="email" placeholder="Email ID" required>
+    </div>
+
+    <!-- Bill Section -->
+    <div class="row">
+        <label>Bill Section</label>
+        <div class="items" id="items">
+            <div class="item-row">
+                <input name="product_id_1" placeholder="Product ID" required>
+                <input type="number" name="quantity_1" placeholder="Quantity" required>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" class="add-btn" onclick="addItem()">Add New</button>
+
+    <hr>
+
+    <!-- Denominations -->
+    <div class="row">
+        <label>Denominations</label>
+        <div class="denominations">
+            <div class="deno-row"><span>500</span><input type="number" placeholder="Count"></div>
+            <div class="deno-row"><span>100</span><input type="number" placeholder="Count"></div>
+            <div class="deno-row"><span>50</span><input type="number" placeholder="Count"></div>
+            <div class="deno-row"><span>20</span><input type="number" placeholder="Count"></div>
+            <div class="deno-row"><span>10</span><input type="number" placeholder="Count"></div>
+            <div class="deno-row"><span>5</span><input type="number" placeholder="Count"></div>
+            <div class="deno-row"><span>1</span><input type="number" placeholder="Count"></div>
+        </div>
+    </div>
+
+    <!-- Paid Amount -->
+    <div class="row">
+        <label>Cash Paid</label>
+        <input type="number" name="paid_amount" placeholder="Amount" required>
+    </div>
+
+    <!-- Buttons -->
+    <div class="actions">
+        <button type="reset" class="btn cancel">Cancel</button>
+        <button type="submit" class="btn submit">Generate Bill</button>
+    </div>
+
+</form>
+
+</div>
+
+<script>
+let count = 1;
+
+function addItem() {
+    count++;
+
+    let div = document.createElement("div");
+    div.classList.add("item-row");
+
+    div.innerHTML = `
+        <input name="product_id_${count}" placeholder="Product ID">
+        <input type="number" name="quantity_${count}" placeholder="Quantity">
+    `;
+
+    document.getElementById("items").appendChild(div);
+}
+</script>
+
+</body>
+</html>
